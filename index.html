@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Diario de 365 Días</title>
+    
+    <style>
+        /* ESTILOS DIARIO - MÁS SIMPLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Verdana', 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .config-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .config-btn:hover {
+            background: white;
+            color: #ff69b4;
+            transform: rotate(90deg);
+        }
+
+        /* Modal de configuración */
+        .config-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .config-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .config-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .config-option {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .config-option:hover {
+            background: #ff1493;
+        }
+
+        .close-config {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .page {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+       
+    
+
+        .cover {
+            background: linear-gradient(135deg, pink 0%, pink 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cover-image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .cover-image-container img {
+            max-width: 200%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        /* Estilos para la página de bienvenida con video */
+        .message-page {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .message-page-content {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 90%;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .diary-page {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diary-image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 250px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+            overflow: hidden;
+            align-self: center;
+            position: relative;
+        }
+
+        .diary-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        .delete-image-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            z-index: 10;
+        }
+
+        .delete-image-btn:hover {
+            background-color: rgba(255, 0, 0, 0.9);
+        }
+
+        .diary-text {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border: 1px solid #FF69B4;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        .save-btn {
+            background-color: #FF69B4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            align-self: flex-end;
+            transition: background-color 0.3s;
+        }
+
+        .save-btn:hover {
+            background-color: #A52A2A;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .nav-btn {
+            background-color: #FF1493;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: #FFC0CB;
+        }
+
+        .nav-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .back-cover {
+            text-align: center;
+        }
+
+        .final-page {
+            text-align: center;
+            background: linear-gradient(135deg, #FFC0CB 0%, #D8BFD8 100%);
+        }
+
+        .uneditable-message {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            width: 100%;
+            max-width: 600px;
+            user-select: none;
+        }
+
+        .final-message {
+            font-size: 1.4rem;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 100%;
+            max-width: 600px;
+            user-select: none;
+        }
+
+        .jump-to-page {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .jump-to-page select {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #FF69B4;
+            font-size: 1rem;
+            background-color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 20px;
+                min-height: 85vh;
+            }
+            
+            .diary-text {
+                height: 250px;
+            }
+            
+            .cover-image-container, .diary-image-container {
+                height: 200px;
+            }
+            
+            /* Ajuste para la imagen del libro en móviles */
+            .page::before {
+                width: 60px;
+                height: 60px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 15px;
+            }
+            
+            .diary-text {
+                height: 200px;
+            }
+            
+            .cover-image-container, .diary-image-container {
+                height: 150px;
+            }
+            
+            .message, .uneditable-message, .final-message {
+                font-size: 1rem;
+            }
+            
+            /* Ajuste adicional para la imagen del libro en móviles pequeños */
+            .page::before {
+                width: 50px;
+                height: 50px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .logo {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .header-content {
+                gap: 10px;
+            }
+            
+            .message-page-content {
+                padding: 15px;
+            }
+        }
+
+        h1 {
+            color: black;
+        }
+
+        p {
+            color: black;
+        }
+        
+        /* Nuevo estilo para el título "Mi Diario Personal" */
+        .app-header h1 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-style: normal;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- DIARIO COMPLETO - SIN LOGIN -->
+    <div class="app-header">
+        <div class="header-content">
+            <img src="jaki.jpg" alt="Logo" class="logo">
+            <h1>Mi Diario Personal 🦭</h1>
+        </div>
+        <button class="config-btn" onclick="toggleConfig()">⚙️</button>
+    </div>
+
+    <!-- Modal de configuración -->
+    <div id="configModal" class="config-modal">
+        <div class="config-content">
+            <h2>Configuración</h2>
+            <div class="config-options">
+                <button class="config-option" onclick="exportarDiario()">Exportar Diario</button>
+                <button class="config-option" onclick="importarDiario()">Importar Diario</button>
+                <button class="config-option" onclick="reiniciarDiario()">Reiniciar Diario</button>
+            </div>
+            <button class="close-config" onclick="toggleConfig()">Cerrar</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Portada -->
+        <div class="page cover" id="page-0">
+            <div class="cover-image-container" id="cover-image-container">
+                <img src="hello.jpg" alt="Mi Diario">
+            </div>
+            <p>Días llenos de emociones y recuerdos.</p>
+        </div> 
+
+        <!-- Página de bienvenida con video de fondo -->
+        <div class="page message-page" id="page-1" style="display: none;">
+            <!-- Video de fondo -->
+            <video class="video-background" autoplay muted loop>
+                <source src="kiti.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            
+            <div class="message-page-content">
+                <h2>Bienvenida a tu diario personal mi niña 🦭</h2>
+                <div class="cover-image-container">
+                    <img src="kity.jpg" alt="Bienvenida">
+                </div>
+                <div class="message">
+                    <p>Hola, bienvenida a tu diario personal que hice especialmente para ti, aqui puedes guardar momentos bonitos que pases con las personas que mas quieres. Recuerda que te quiero muchooo y que puedes contar conmigo cuando te sientas sola o mal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Páginas del diario (días 1-365) -->
+        <div class="page diary-page" id="page-template" style="display: none;">
+            <h2 class="page-title">Día <span class="day-number">1</span></h2>
+            <div class="diary-image-container">
+                <span class="image-placeholder">Haz clic para agregar una imagen</span>
+                <input type="file" class="image-input" accept="image/*" style="display: none;">
+                <button class="delete-image-btn" title="Eliminar imagen">×</button>
+            </div>
+            <textarea class="diary-text" placeholder="Escribe aquí tus aventuras 🦭..."></textarea>
+            <button class="save-btn">Guardar</button>
+            <div class="jump-to-page">
+                <label for="page-selector-2">Ir al día:</label>
+                <select class="page-selector">
+                    <option value="">Selecciona un día</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Contraportada -->
+        <div class="page back-cover" id="page-367" style="display: none;">
+            <h2>Ups, llegaste al final 🦭</h2>
+            <div class="cover-image-container">
+                <img src="fin del diario.jpg" alt="Fin del Viaje">
+            </div>
+            <div class="uneditable-message">
+                <p>Felicidades por llegar hasta el final y guardar momentos innolvidables, esta historia continuara...</p>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" style="display: none;">Anterior</button>
+            <div class="page-indicator" id="page-indicator"></div>
+            <button class="nav-btn" id="next-btn">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales - TODO LOCAL
+        let currentPage = 0;
+        const totalDiaryPages = 365;
+        const totalPages = 368;
+        let diaryData = JSON.parse(localStorage.getItem('diario365')) || {};
+
+        // Función para mostrar/ocultar configuración
+        function toggleConfig() {
+            const modal = document.getElementById('configModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('configModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleConfig();
+            }
+        });
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            showPage(currentPage);
+        });
+
+        // Inicializar la aplicación
+        function initializeApp() {
+            // Crear las páginas del diario (días 1-365)
+            const container = document.querySelector('.container');
+            const pageTemplate = document.getElementById('page-template');
+            
+            for (let i = 2; i <= 366; i++) {
+                const newPage = pageTemplate.cloneNode(true);
+                newPage.id = `page-${i}`;
+                newPage.querySelector('.day-number').textContent = i - 1;
+                
+                // Insertar antes de la contraportada
+                const backCover = document.getElementById('page-367');
+                container.insertBefore(newPage, backCover);
+            }
+            
+            // Eliminar la plantilla
+            pageTemplate.remove();
+            
+            // Llenar todos los selectores de páginas
+            const pageSelectors = document.querySelectorAll('.page-selector');
+            for (let i = 2; i <= 366; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Día ${i - 1}`;
+                
+                pageSelectors.forEach(selector => {
+                    selector.appendChild(option.cloneNode(true));
+                });
+            }
+            
+            // Cargar datos guardados
+            loadSavedData();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Navegación
+            document.getElementById('prev-btn').addEventListener('click', goToPreviousPage);
+            document.getElementById('next-btn').addEventListener('click', goToNextPage);
+            
+            // Selector de páginas
+            document.addEventListener('change', function(e) {
+                if (e.target && e.target.classList.contains('page-selector')) {
+                    if (e.target.value) {
+                        currentPage = parseInt(e.target.value);
+                        showPage(currentPage);
+                        e.target.value = ''; // Resetear el selector
+                    }
+                }
+            });
+            
+            // Guardar texto de las páginas del diario
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.classList.contains('save-btn')) {
+                    const pageId = e.target.closest('.page').id;
+                    savePageContent(pageId);
+                }
+            });
+            
+            // Configurar upload de imágenes para páginas del diario
+            document.addEventListener('click', function(e) {
+                if (e.target && (e.target.classList.contains('diary-image-container') || 
+                    e.target.classList.contains('image-placeholder'))) {
+                    const container = e.target.classList.contains('diary-image-container') ? 
+                        e.target : e.target.closest('.diary-image-container');
+                    const input = container.querySelector('.image-input');
+                    const pageId = container.closest('.page').id;
+                    
+                    input.addEventListener('change', function() {
+                        handleImageUpload(this, container, pageId);
+                    });
+                    
+                    input.click();
+                }
+            });
+            
+            // Configurar eliminación de imágenes
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.classList.contains('delete-image-btn')) {
+                    const container = e.target.closest('.diary-image-container');
+                    const pageId = container.closest('.page').id;
+                    deleteImage(container, pageId);
+                }
+            });
+        }
+
+        // Manejar subida de imágenes
+        function handleImageUpload(input, container, pageId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    
+                    // Eliminar placeholder si existe
+                    const placeholder = container.querySelector('span');
+                    if (placeholder) {
+                        placeholder.remove();
+                    }
+                    
+                    // Eliminar imagen anterior si existe
+                    const existingImg = container.querySelector('img');
+                    if (existingImg) {
+                        existingImg.remove();
+                    }
+                    
+                    container.appendChild(img);
+                    
+                    // Mostrar botón de eliminar
+                    const deleteBtn = container.querySelector('.delete-image-btn');
+                    deleteBtn.style.display = 'flex';
+                    
+                    // Guardar en localStorage
+                    if (!diaryData[pageId]) {
+                        diaryData[pageId] = {};
+                    }
+                    diaryData[pageId].image = e.target.result;
+                    
+                    localStorage.setItem('diario365', JSON.stringify(diaryData));
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Eliminar imagen
+        function deleteImage(container, pageId) {
+            // Eliminar imagen
+            const img = container.querySelector('img');
+            if (img) {
+                img.remove();
+            }
+            
+            // Ocultar botón de eliminar
+            const deleteBtn = container.querySelector('.delete-image-btn');
+            deleteBtn.style.display = 'none';
+            
+            // Restaurar placeholder
+            const placeholder = document.createElement('span');
+            placeholder.className = 'image-placeholder';
+            placeholder.textContent = 'Haz clic para agregar una imagen';
+            container.appendChild(placeholder);
+            
+            // Eliminar del localStorage
+            if (diaryData[pageId]) {
+                delete diaryData[pageId].image;
+                localStorage.setItem('diario365', JSON.stringify(diaryData));
+            }
+        }
+
+        // Mostrar página específica
+        function showPage(pageNumber) {
+            // Ocultar todas las páginas
+            for (let i = 0; i < totalPages; i++) {
+                const page = document.getElementById(`page-${i}`);
+                if (page) {
+                    page.style.display = 'none';
+                }
+            }
+            
+            // Mostrar página actual
+            const currentPageElement = document.getElementById(`page-${pageNumber}`);
+            if (currentPageElement) {
+                currentPageElement.style.display = 'flex';
+            }
+            
+            // Actualizar indicador de página
+            updatePageIndicator(pageNumber);
+            
+            // Actualizar botones de navegación
+            updateNavigationButtons(pageNumber);
+            
+            // Cargar contenido guardado para esta página
+            loadPageContent(pageNumber);
+        }
+
+        // Actualizar el indicador de página
+        function updatePageIndicator(pageNumber) {
+            const indicator = document.getElementById('page-indicator');
+            
+            if (pageNumber === 0) {
+                indicator.textContent = ""; // Portada sin texto
+            } else if (pageNumber === 1) {
+                indicator.textContent = ""; // Página de bienvenida sin texto
+            } else if (pageNumber === totalPages - 1) {
+                indicator.textContent = "Fin"; // Página final
+            } else if (pageNumber === totalPages - 2) {
+                indicator.textContent = ""; // Contraportada sin texto
+            } else {
+                indicator.textContent = `Día ${pageNumber - 1} de ${totalDiaryPages}`;
+            }
+        }
+
+        // Actualizar botones de navegación
+        function updateNavigationButtons(pageNumber) {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Mostrar/ocultar botón Anterior
+            if (pageNumber === 0) {
+                prevBtn.style.display = 'none'; // Ocultar en portada
+            } else {
+                prevBtn.style.display = 'inline-block'; // Mostrar en otras páginas
+            }
+            
+            // Mostrar/ocultar botón Siguiente
+            if (pageNumber === totalPages - 1) {
+                nextBtn.style.display = 'none'; // Ocultar en última página
+            } else {
+                nextBtn.style.display = 'inline-block'; // Mostrar en otras páginas
+            }
+        }
+
+        // Ir a la página anterior
+        function goToPreviousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        // Ir a la página siguiente
+        function goToNextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        // Guardar contenido de la página
+        function savePageContent(pageId) {
+            const pageElement = document.getElementById(pageId);
+            const textarea = pageElement.querySelector('.diary-text');
+            
+            if (textarea) {
+                if (!diaryData[pageId]) {
+                    diaryData[pageId] = {};
+                }
+                diaryData[pageId].text = textarea.value;
+                localStorage.setItem('diario365', JSON.stringify(diaryData));
+                
+                // Mostrar confirmación
+                const saveBtn = pageElement.querySelector('.save-btn');
+                const originalText = saveBtn.textContent;
+                saveBtn.textContent = '¡Guardado!';
+                
+                setTimeout(() => {
+                    saveBtn.textContent = originalText;
+                }, 1500);
+            }
+        }
+
+        // Cargar contenido guardado para la página actual
+        function loadPageContent(pageNumber) {
+            const pageId = `page-${pageNumber}`;
+            const pageData = diaryData[pageId];
+            
+            if (pageData) {
+                // Cargar texto
+                const textarea = document.querySelector(`#${pageId} .diary-text`);
+                if (textarea && pageData.text) {
+                    textarea.value = pageData.text;
+                }
+                
+                // Cargar imagen
+                const imageContainer = document.querySelector(`#${pageId} .diary-image-container`);
+                if (imageContainer && pageData.image) {
+                    const placeholder = imageContainer.querySelector('span');
+                    if (placeholder) {
+                        placeholder.remove();
+                    }
+                    
+                    const existingImg = imageContainer.querySelector('img');
+                    if (existingImg) {
+                        existingImg.remove();
+                    }
+                    
+                    const img = document.createElement('img');
+                    img.src = pageData.image;
+                    imageContainer.appendChild(img);
+                    
+                    // Mostrar botón de eliminar
+                    const deleteBtn = imageContainer.querySelector('.delete-image-btn');
+                    deleteBtn.style.display = 'flex';
+                }
+            }
+        }
+
+        // Cargar todos los datos guardados
+        function loadSavedData() {
+            // No hay datos para cargar en páginas fijas
+        }
+
+        // FUNCIONES DE EXPORT/IMPORT
+        function exportarDiario() {
+            const datos = JSON.parse(localStorage.getItem('diario365')) || {};
+            const datosStr = JSON.stringify(datos, null, 2);
+            const blob = new Blob([datosStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mi-diario-365.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Diario exportado correctamente');
+            toggleConfig(); // Cerrar el modal después de exportar
+        }
+
+        function importarDiario() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const datos = JSON.parse(event.target.result);
+                            localStorage.setItem('diario365', JSON.stringify(datos));
+                            diaryData = datos;
+                            location.reload();
+                            alert('✅ Diario importado correctamente');
+                        } catch (error) {
+                            alert('❌ Error: Archivo inválido');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            
+            input.click();
+            toggleConfig(); // Cerrar el modal después de hacer clic en importar
+        }
+
+        function reiniciarDiario() {
+            if (confirm('¿Estás seguro de que quieres reiniciar todo el diario? Se perderán todos los datos.')) {
+                localStorage.removeItem('diario365');
+                diaryData = {};
+                location.reload();
+            }
+            toggleConfig(); // Cerrar el modal después de hacer clic en reiniciar
+        }
+    </script>
+</body>
+</html>
